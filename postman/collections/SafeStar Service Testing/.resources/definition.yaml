@@ -1,17 +1,36 @@
 $kind: collection
-name: SafeStar Service Testing
-description: "A reusable testing template for the SafeStar Service API. Provides
-  a structured starting point for building out a full test suite, organized into
-  five test categories: Functional Tests, Integration Tests, Performance Tests,
-  Validation/Schema Tests, and Workflow Tests. The Workflow Tests folder
-  includes two pre-built end-to-end scenarios — a complete successful startup
-  and safety check flow, and a student challenge scenario covering error
-  handling and diagnostic reporting — each with Setup and Teardown steps."
+description: "A reusable testing template for the SafeStar Service API. Provides a structured starting point for building out a full test suite, organized into five test categories: Functional Tests, Integration Tests, Performance Tests, Validation/Schema Tests, and Workflow Tests. The Workflow Tests folder includes two pre-built end-to-end scenarios — a complete successful startup and safety check flow, and a student challenge scenario covering error handling and diagnostic reporting — each with Setup and Teardown steps."
 variables:
   driverID: "1001"
   vehicleID: "1002"
   safetyScanID: ""
   diagnosticRunID: ""
+scripts:
+  - type: http:afterResponse
+    code: "if (request.name !== \"Run\") {\r
+
+      \    pm.test(\"Status code is one of the expected values\", () => {\r
+
+      \        const expectedStatusCodes = [200, 201, 204];\r
+
+      \r
+
+      \        pm.expect(pm.response.code).to.be.oneOf(expectedStatusCodes);\r
+
+      \    });\r
+
+      } else {\r
+
+      \r
+
+      \    pm.test(\"Status code is 500\", function () {\r
+
+      \        pm.response.to.have.status(500);\r
+
+      \    });\r
+
+      }"
+    language: text/javascript
 auth:
   type: jwt
   credentials:
